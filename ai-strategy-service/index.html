@@ -493,7 +493,8 @@
     outline-offset: 2px;
   }
   .form-note { color: var(--muted); font-size: 0.9rem; margin: 0; }
-  .bot-field { position: absolute; left: -9999px; }
+  .form-status { color: var(--ink); font-size: 0.95rem; margin: 0; }
+  .form-status[hidden] { display: none; }
 
   footer {
     border-top: 1px solid var(--border);
@@ -798,12 +799,8 @@
     </p>
     <p>Share a little context so we can make the first conversation useful.</p>
 
-    <form class="contact-form" name="meeting-request" method="POST" action="https://formsubmit.co/inbalgilead@gmail.com">
-      <input type="hidden" name="_cc" value="mor.nitzan3007@gmail.com">
-      <input type="hidden" name="_next" value="https://inbalgilead.com/ai-strategy-service/success.html">
-      <input type="hidden" name="_subject" value="New AI Strategy Service meeting request">
-      <input type="hidden" name="_template" value="table">
-      <p class="bot-field"><label>Don&rsquo;t fill this out: <input name="_honey"></label></p>
+    <form class="contact-form" name="meeting-request" method="POST" action="https://formspree.io/f/mwlbvdpq">
+      <input type="hidden" name="_subject" value="New AI Strategy Review meeting request">
 
       <div class="form-row">
         <div class="field">
@@ -850,6 +847,7 @@
 
       <p class="form-note">We&rsquo;ll use this information only to review your request and suggest a useful next step.</p>
       <p><button class="cta" type="submit">Request a meeting</button></p>
+      <p class="form-status" id="form-status" role="alert" hidden>We couldn&rsquo;t send your request right now. Please try again or email <a href="mailto:inbalgilead@gmail.com?cc=mor.nitzan3007%40gmail.com">inbalgilead@gmail.com</a> directly.</p>
     </form>
   </div>
 </div>
@@ -936,16 +934,31 @@
 
     var form = document.querySelector("form[name='meeting-request']");
     if (form) {
-      form.addEventListener("submit", function () {
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var button = form.querySelector('button[type="submit"]');
+        var status = document.getElementById("form-status");
+        button.disabled = true;
+        status.hidden = true;
+        trackAnalyticsEvent("ai_strategy_form_submit", { section_name: "contact" });
         try {
-          sessionStorage.setItem("ai_strategy_form_pending", Date.now().toString());
+          var response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
+          });
+          var result = await response.json();
+          if (!response.ok || result.ok !== true) throw new Error("Form submission failed");
+          try {
+            sessionStorage.setItem("ai_strategy_form_pending", Date.now().toString());
+          } catch (error) {
+            trackAnalyticsEvent("ai_strategy_form_success", { section_name: "contact" });
+          }
+          window.location.href = "success.html";
         } catch (error) {
-          // Analytics should never prevent the form from being submitted.
+          status.hidden = false;
+          button.disabled = false;
         }
-        trackAnalyticsEvent("ai_strategy_form_submit", {
-          section_name: "contact",
-          transport_type: "beacon"
-        });
       });
     }
 
