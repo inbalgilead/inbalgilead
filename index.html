@@ -68,7 +68,12 @@
       <span class="section-label">ABOUT ME</span>
       <div class="about-story">
         <div class="about-photo">
-          <img src="photo.jpg" alt="Inbal Gilead" onerror="this.style.display='none'" />
+          <picture>
+            <source type="image/webp"
+                    srcset="photo-350.webp 350w, photo-700.webp 700w, photo-1050.webp 1050w"
+                    sizes="(max-width: 900px) 285px, 345px" />
+            <img src="photo.jpg" alt="Inbal Gilead" onerror="this.style.display='none'" />
+          </picture>
         </div>
         <div class="about-copy">
           <p>I'm a product and data leader with twenty years of experience across startups and scaled tech companies, and a track record of complex cross-functional execution.</p>
@@ -82,28 +87,28 @@
       <div class="pillars">
         <div class="pillar">
           <div class="pillar-icon">
-            <img src="productfirst.png" alt="Product First" />
+            <img src="productfirst.png" alt="Product First" loading="lazy" />
           </div>
           <h3>Product First</h3>
           <p>I've led product from zero to scale. I don't just build what's possible, I build what matters.</p>
         </div>
         <div class="pillar">
           <div class="pillar-icon">
-            <img src="datadeep.png" alt="Data Deep" class="icon-lg" />
+            <img src="datadeep.png" alt="Data Deep" class="icon-lg" loading="lazy" />
           </div>
           <h3>Data Deep</h3>
           <p>I've worked with data from all &amp; every angle: modeling, engineering, analytics, ML, AI, and culture.</p>
         </div>
         <div class="pillar">
           <div class="pillar-icon">
-            <img src="firstprinciplethinker.png" alt="First Principles Thinker" />
+            <img src="firstprinciplethinker.png" alt="First Principles Thinker" loading="lazy" />
           </div>
           <h3>First Principles Thinker</h3>
           <p>I look for the operating system underneath the problem: goals, ownership, workflows, incentives, context, and decision quality.</p>
         </div>
         <div class="pillar">
           <div class="pillar-icon">
-            <img src="practicalpartner.png" alt="Practical Partner" />
+            <img src="practicalpartner.png" alt="Practical Partner" loading="lazy" />
           </div>
           <h3>Practical Partner</h3>
           <p>People call me when they need clarity, momentum, and someone who just gets it.</p>
@@ -112,11 +117,11 @@
 
       <!-- LOGO STRIP -->
       <div class="logo-strip">
-        <img src="logo-8200.svg" alt="8200" />
-        <img src="intel-logo.png" alt="Intel" />
-        <img src="everc-logo.png" alt="Everc" />
-        <img src="Sisense_logo.png" alt="Sisense" />
-        <img src="ZipRecruiter_logo" alt="ZipRecruiter" />
+        <img src="logo-8200.svg" alt="8200" loading="lazy" />
+        <img src="intel-logo.png" alt="Intel" loading="lazy" />
+        <img src="everc-logo.png" alt="Everc" loading="lazy" />
+        <img src="Sisense_logo.png" alt="Sisense" loading="lazy" />
+        <img src="ZipRecruiter_logo" alt="ZipRecruiter" loading="lazy" />
       </div>
     </div>
   </section>
@@ -169,10 +174,10 @@
 
       <!-- LOGO STRIP -->
       <div class="logo-strip">
-        <img src="swimm-logo.png" alt="Swimm" />
-        <img src="IVIX_Logo.png" alt="IVIX" />
-        <img src="vectorious_logo.webp" alt="Vectorious" />
-        <img src="quago-logo.png" alt="Quago" />
+        <img src="swimm-logo.png" alt="Swimm" loading="lazy" />
+        <img src="IVIX_Logo.png" alt="IVIX" loading="lazy" />
+        <img src="vectorious_logo.webp" alt="Vectorious" loading="lazy" />
+        <img src="quago-logo.png" alt="Quago" loading="lazy" />
         <!-- solid logo intentionally omitted -->
       </div>
     </div>
@@ -190,7 +195,7 @@
       <div class="workshops-showcase">
         <div class="speaking-carousel" id="speakingCarousel" aria-label="Inbal Gilead speaking at events">
           <div class="speaking-slides">
-            <img class="speaking-slide is-active" src="speaking-hayadata.jpg" alt="Inbal Gilead speaking at an event" />
+            <img class="speaking-slide is-active" src="speaking-hayadata.jpg" alt="Inbal Gilead speaking at an event" loading="lazy" />
             <img class="speaking-slide" src="speaking-panel-2026.jpeg" alt="Inbal Gilead speaking on a panel" loading="lazy" />
             <img class="speaking-slide" src="speaking-maccabi.jpg" alt="Inbal Gilead speaking at an event" loading="lazy" />
             <img class="speaking-slide" src="speaking-product-talk.jpg" alt="Inbal Gilead speaking at an event" loading="lazy" />
@@ -225,13 +230,13 @@
 
       <!-- LOGO STRIP -->
       <div class="logo-strip">
-        <img src="giveandtech_logo.webp" alt="Give & Tech" />
-        <img src="wids-logo.png" alt="Women in Data Science" />
-        <img src="hayadata-logo.png" alt="hayaData" />
-        <img src="Armis_logo.png" alt="Armis" />
-        <img src="Kaltura_logo.png" alt="Kaltura" />
-        <img src="maccabi_logo.webp" alt="Maccabi" />
-        <img src="jolt_logo.png" alt="Jolt" />
+        <img src="giveandtech_logo.webp" alt="Give & Tech" loading="lazy" />
+        <img src="wids-logo.png" alt="Women in Data Science" loading="lazy" />
+        <img src="hayadata-logo.png" alt="hayaData" loading="lazy" />
+        <img src="Armis_logo.png" alt="Armis" loading="lazy" />
+        <img src="Kaltura_logo.png" alt="Kaltura" loading="lazy" />
+        <img src="maccabi_logo.webp" alt="Maccabi" loading="lazy" />
+        <img src="jolt_logo.png" alt="Jolt" loading="lazy" />
       </div>
     </div>
   </section>
@@ -245,7 +250,7 @@
         <div class="content-grid" id="contentCarousel">
         <a class="content-card content-link" href="https://medium.com/@gi.inbal/its-never-been-easier-to-build-and-never-been-harder-to-build-something-that-holds-0de569be4c2e" target="_blank" rel="noopener noreferrer" data-analytics-event="content_card_click" data-analytics-label="It’s Never Been Easier to Build, and Never Been Harder to Build Something That Holds">
           <span class="content-badge">NEW</span>
-          <img src="build-something-that-holds.png" alt="It’s Never Been Easier to Build, and Never Been Harder to Build Something That Holds" class="content-img" />
+          <img src="build-something-that-holds.png" alt="It’s Never Been Easier to Build, and Never Been Harder to Build Something That Holds" class="content-img" loading="lazy" />
           <p class="content-title">It’s Never Been Easier to Build, and Never Been Harder to Build Something That Holds</p>
         </a>
         <div class="content-card">
@@ -257,18 +262,18 @@
           <p class="content-title">Founders &amp; Product</p>
         </div>
         <a class="content-card content-link" href="https://medium.com/ziprecruiter-tech/retro-is-the-stepson-of-planning-3a1b340ff8f9" target="_blank" rel="noopener noreferrer" data-analytics-event="content_card_click" data-analytics-label="Retro is the stepson of planning">
-          <img src="retro is the stepson of planning.webp" alt="Retro is the stepson of planning" class="content-img" />
+          <img src="retro is the stepson of planning.webp" alt="Retro is the stepson of planning" class="content-img" loading="lazy" />
           <p class="content-title">Retro is the stepson of planning</p>
         </a>
         <a class="content-card content-link" href="https://www.youtube.com/watch?v=80YqgMMUwJg" target="_blank" rel="noopener noreferrer" data-analytics-event="content_card_click" data-analytics-label="HayaData 2025 Product Mindset Makes Good Analysts">
           <div class="yt-thumb">
-            <img src="https://img.youtube.com/vi/80YqgMMUwJg/hqdefault.jpg" alt="HayaData 2025 — Product Mindset Makes Good Analysts" class="content-img" />
+            <img src="https://img.youtube.com/vi/80YqgMMUwJg/hqdefault.jpg" alt="HayaData 2025 — Product Mindset Makes Good Analysts" class="content-img" loading="lazy" />
             <div class="yt-play">&#9654;</div>
           </div>
           <p class="content-title">HayaData 2025 — Product Mindset Makes Good Analysts</p>
         </a>
         <a class="content-card content-link" href="https://medium.com/@gi.inbal/product-mindset-makes-good-analysts-75f63331cd45" target="_blank" rel="noopener noreferrer" data-analytics-event="content_card_click" data-analytics-label="Product Mindset Makes Good Analysts">
-          <img src="product mindset makes good analysts.webp" alt="Product Mindset Makes Good Analysts" class="content-img" />
+          <img src="product mindset makes good analysts.webp" alt="Product Mindset Makes Good Analysts" class="content-img" loading="lazy" />
           <p class="content-title">Product Mindset Makes Good Analysts</p>
         </a>
         </div>
@@ -290,7 +295,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="#231f20"><rect width="24" height="24" rx="12"/><path d="M5 8l7 5 7-5M5 8v8h14V8H5z" stroke="#e8e0d8" stroke-width="1.5" fill="none"/></svg>
           </a>
           <a href="https://sessionize.com/InbalGilead/" target="_blank" rel="noopener noreferrer" aria-label="Sessionize speaker profile" data-analytics-event="sessionize_click" data-analytics-section="footer">
-            <img src="sessionize-logo.png" alt="Sessionize" class="footer-logo" />
+            <img src="sessionize-logo.png" alt="Sessionize" class="footer-logo" loading="lazy" />
           </a>
         </div>
       </div>

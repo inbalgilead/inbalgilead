@@ -344,6 +344,7 @@ nav {
   left: 0;
   z-index: 0;
   background-image: url("photo-about-wide-experiment.jpg");
+  background-image: image-set(url("photo-about-wide.webp") type("image/webp"), url("photo-about-wide-experiment.jpg") type("image/jpeg"));
   background-size: cover;
   background-position: 46% center;
   filter: blur(15px);
